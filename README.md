@@ -1,6 +1,27 @@
+<div align="center">
+  <img src=".github/readme/banner.png" alt="Model Routing" width="100%">
+</div>
+
+<p align="center"><a href="#demo">Demo</a> · <a href="#installation">Install</a> · <a href="#usage">Usage</a> · <a href="#limitations">Limitations</a></p>
+
 # Model Routing
 
-A personal Codex skill and optional Cursor rule for recommending a model and reasoning effort before starting work. It uses a fixed, token-conscious routing policy and requests your preference through an interactive approval prompt when the host supports it.
+A Codex skill and optional Cursor rule that recommend a model and reasoning effort for a task. You choose the setting in your editor. The recommendation follows a [fixed policy](model-routing/SKILL.md) and cannot check live prices.
+
+## Try two tasks
+
+After [installation](#installation), run these prompts separately in Codex.
+
+```text
+$model-routing Recommend settings for correcting a typo in one view. No edits.
+```
+
+```text
+$model-routing Recommend settings for investigating duplicate orders
+after two concurrent retries. No edits.
+```
+
+Expect low effort for the typo and high effort for the retry investigation. Compare the reasons given for each. If the host asks for approval, your response records a preference. Use the model selector to apply it.
 
 ## Demo
 
@@ -11,8 +32,6 @@ A personal Codex skill and optional Cursor rule for recommending a model and rea
 | Fix a typo in a single view | Low | The change is local and easy to check. |
 | Add a required field and update its feature test | Medium | The request touches validation, UI and tests. |
 | Diagnose intermittent duplicate orders | High | The investigation spans retries, transactions and concurrent requests. |
-
-You choose the model in the app. The skill recommends settings and asks for approval. It cannot switch models or check live prices.
 
 ## Routing policy
 
@@ -97,7 +116,5 @@ For a Redis race-condition investigation, the skill recommends **GPT-6 Astra at 
 
 ## Repository contents
 
-- `model-routing/SKILL.md` — the personal skill.
-- `rules/model-routing.mdc` — the optional always-on rule.
-
-The skill and rule are distributed as the current saved versions; the instructions above describe their behavior rather than adding an automatic switching capability.
+- [Personal skill](model-routing/SKILL.md)
+- [Optional always-on rule](rules/model-routing.mdc)
