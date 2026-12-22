@@ -2,6 +2,18 @@
 
 A personal Codex skill and optional Cursor rule for recommending a model and reasoning effort before starting work. It uses a fixed, token-conscious routing policy and requests your preference through an interactive approval prompt when the host supports it.
 
+## Demo
+
+![Model routing workflow in Codex](assets/model-routing-demo.gif)
+
+| Example request | Suggested effort | Reason |
+| --- | --- | --- |
+| Fix a typo in a single view | Low | The change is local and easy to check. |
+| Add a required field and update its feature test | Medium | The request touches validation, UI and tests. |
+| Diagnose intermittent duplicate orders | High | The investigation spans retries, transactions and concurrent requests. |
+
+You choose the model in the app. The skill recommends settings and asks for approval. It cannot switch models or check live prices.
+
 ## Routing policy
 
 - **GPT-6 Luna · Low:** small, exact edits and routine UI work.
@@ -68,10 +80,6 @@ The agent recommends a model and effort. If the active settings differ or are un
 
 - Choose **Keep the current model** to continue with the existing settings.
 - Choose **Approve** to accept the recommendation, then apply it in the app's model selector and confirm the change in chat.
-
-## Demo
-
-![Model routing workflow in Codex](assets/model-routing-demo.gif)
 
 ## Approval UI example
 
