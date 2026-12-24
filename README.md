@@ -56,7 +56,7 @@ Copy the skill into your personal skills directory. If you already have a model-
 
 ```sh
 mkdir -p "$HOME/.codex/skills/model-routing"
-cp model-routing/SKILL.md "$HOME/.codex/skills/model-routing/SKILL.md"
+cp model-routing/SKILL.md model-routing/LICENSE "$HOME/.codex/skills/model-routing/"
 ```
 
 Start a new chat or reload the application if the skill does not appear in the current session.
@@ -67,7 +67,7 @@ For the personal skill:
 
 ```sh
 mkdir -p "$HOME/.cursor/skills/model-routing"
-cp model-routing/SKILL.md "$HOME/.cursor/skills/model-routing/SKILL.md"
+cp model-routing/SKILL.md model-routing/LICENSE "$HOME/.cursor/skills/model-routing/"
 ```
 
 The included rule has `alwaysApply: true`. To enable it for a Cursor project, run the following from that project's root, replacing the source path with your clone's location:
@@ -118,3 +118,5 @@ For a Redis race-condition investigation, the skill recommends **GPT-6 Astra at 
 
 - [Personal skill](model-routing/SKILL.md)
 - [Optional always-on rule](rules/model-routing.mdc)
+
+Created by [Ardavan Shamroshan](https://github.com/ardavanshamroshan) · [MIT license](LICENSE)
