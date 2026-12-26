@@ -6,13 +6,23 @@
 
 # Model Routing
 
+[Handbook](https://ardavanshamroshan.github.io/ai-skills/skills/model-routing) · [Release v1.0.0](https://github.com/ardavanshamroshan/model-routing/releases/tag/v1.0.0) · [30-second walkthrough](https://github.com/ardavanshamroshan/model-routing/releases/download/v1.0.0/model-routing.mp4) · [Evaluation](docs/evaluation.md)
+
+[Try ten decisions](docs/task-cards.md) · [See the approval screen](#approval-ui-example)
+
 I wanted a way to decide how much reasoning a task deserves before starting it. A typo and a duplicate order may both take one line to fix. Only the second requires understanding how concurrent requests interact.
 
 A Codex skill and optional Cursor rule that recommend a model and reasoning effort for a task. You choose the setting in your editor. The recommendation follows a [fixed policy](model-routing/SKILL.md) and cannot check live prices.
 
 ## Try two tasks
 
-After [installation](#installation), run these prompts separately in Codex.
+Install the skill from the project root with Node.js and Git. For Cursor change `codex` to `cursor`. The always-on project rule is optional.
+
+```sh
+npx skills add ardavanshamroshan/model-routing --skill model-routing --agent codex
+```
+
+Open a new chat for each prompt.
 
 ```text
 $model-routing Recommend settings for correcting a typo in one view. No edits.
@@ -23,7 +33,7 @@ $model-routing Recommend settings for investigating duplicate orders
 after two concurrent retries. No edits.
 ```
 
-Expect low effort for the typo and high effort for the retry investigation. Compare the reasons given for each. If the host asks for approval, your response records a preference. Use the model selector to apply it.
+Expect low effort for the typo and high effort for the retry investigation. Compare the reasons given for each. Advice alone requires no approval. Use the model selector to apply a recommendation.
 
 ## Demo
 
@@ -37,6 +47,8 @@ Expect low effort for the typo and high effort for the retry investigation. Comp
 
 ## Routing policy
 
+Start with the effort level. The following model names are an example mapping that you can replace with the models in your editor.
+
 - **GPT-6 Luna · Low:** small, exact edits and routine UI work.
 - **GPT-6.1 Sol · Medium:** normal features, bug fixes, coordinated changes, and tests; also the default when unclear.
 - **GPT-6 Astra · High:** ambiguous debugging, security, authentication, Redis/concurrency, Octane, architecture, and high-risk production behavior.
@@ -45,7 +57,7 @@ These are configured recommendations, not a live model availability or pricing c
 
 ## Installation
 
-Clone this repository:
+For the one-command install see [Try two tasks](#try-two-tasks). For a manual installation, clone the repository.
 
 ```sh
 git clone https://github.com/ardavanshamroshan/model-routing.git
@@ -97,7 +109,7 @@ $model-routing Make the email field required in the account form and update its 
 $model-routing Which model and reasoning effort should handle this task?
 ```
 
-The agent recommends a model and effort. If the active settings differ or are unknown, it presents **Approve** and **Keep the current model** choices. It waits for a reply before starting dependent work.
+Advice-only requests end with a recommendation. When you also request work and the settings differ or are unknown, it presents **Approve** and **Keep the current model** choices. It waits for a reply before starting dependent work.
 
 - Choose **Keep the current model** to continue with the existing settings.
 - Choose **Approve** to accept the recommendation, then apply it in the app's model selector and confirm the change in chat.
@@ -120,5 +132,17 @@ For a Redis race-condition investigation, the skill recommends **GPT-6 Astra at 
 
 - [Personal skill](model-routing/SKILL.md)
 - [Optional always-on rule](rules/model-routing.mdc)
+
+## Installation and compatibility
+
+Use the Skills CLI for a single skill or the [release ZIP](https://github.com/ardavanshamroshan/model-routing/releases/tag/v1.0.0) for a complete package. The ZIP contains `skills/` and a Cursor plugin manifest. For a manual project install, copy the desired skill directory, including its supporting files, into `.agents/skills/` for Codex or `.cursor/skills/` for Cursor. Keep a single copy per agent.
+
+| Target | Scope |
+| --- | --- |
+| Codex | Project skill and example prompt |
+| Cursor | Project skill or packaged plugin |
+| Claude Code and GitHub Copilot | Agent Skills format, editor behavior unverified |
+
+The ZIP includes only the on-demand skill. The [always-on Cursor rule](rules/model-routing.mdc) is a separate opt-in.
 
 Created by [Ardavan Shamroshan](https://github.com/ardavanshamroshan) · [MIT license](LICENSE)

@@ -6,6 +6,20 @@
 
 <h1 dir="rtl" lang="fa">انتخاب مدل و سطح استدلال با Model Routing</h1>
 
+<p dir="rtl" lang="fa">اگر <bdi dir="ltr">Node.js</bdi> و <bdi dir="ltr">Git</bdi> نصب هستند، دستور زیر را در پوشهٔ پروژه اجرا کنید. برای کرسر، <code dir="ltr">cursor</code> را جایگزین <code dir="ltr">codex</code> کنید.</p>
+
+```sh
+npx skills add ardavanshamroshan/model-routing --skill model-routing --agent codex
+```
+
+<p dir="rtl" lang="fa">در گفت‌وگویی تازه، <code dir="ltr">$model-routing</code> را انتخاب کنید و این درخواست را بفرستید.</p>
+
+<blockquote dir="rtl" lang="fa">برای اصلاح غلط املایی و بررسی ثبت تکراری سفارش‌ها در درخواست‌های هم‌زمان چه سطحی از استدلال را پیشنهاد می‌کنی؟ فقط دلیل انتخاب را بگو.</blockquote>
+
+<p dir="rtl" lang="fa"><a href="docs/task-cards.md">مثال عملی</a> · <a href="https://github.com/ardavanshamroshan/model-routing/releases/tag/v1.0.0">دریافت نسخهٔ <bdi dir="ltr">v1.0.0</bdi></a> · <a href="docs/evaluation.md">نتیجهٔ ارزیابی به انگلیسی</a></p>
+
+<p dir="rtl" lang="fa">در این ده مثال، ابتدا سطح استدلال را خودتان انتخاب کنید و سپس دلیل پیشنهاد را بخوانید.</p>
+
 <p dir="rtl" lang="fa">گاهی اصلاح یک غلط املایی و رفع مشکل سفارش تکراری هر دو به تغییر یک خط کد ختم می‌شوند. برای دومی باید بدانم چند درخواست هم‌زمان با چه ترتیبی در پایگاه داده ثبت شده‌اند. این مهارت را برای سنجیدن همین تفاوت پیش از شروع کار ساختم.</p>
 
 <h2 dir="rtl" lang="fa">سه کار در یک صفحهٔ خرید</h2>

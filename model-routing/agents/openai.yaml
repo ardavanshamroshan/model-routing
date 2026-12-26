@@ -1,0 +1,7 @@
+interface:
+  display_name: "Model Routing"
+  short_description: "Match reasoning effort to a coding task"
+  default_prompt: "Use $model-routing to recommend a reasoning level and explain the tradeoffs for this task."
+
+policy:
+  allow_implicit_invocation: false

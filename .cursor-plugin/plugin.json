@@ -1,0 +1,23 @@
+{
+  "name": "model-routing",
+  "displayName": "Model Routing",
+  "version": "1.0.0",
+  "description": "Choose reasoning effort for a coding task with an explainable policy. The developer controls the model selector.",
+  "author": {
+    "name": "Ardavan Shamroshan",
+    "url": "https://github.com/ardavanshamroshan"
+  },
+  "license": "MIT",
+  "homepage": "https://ardavanshamroshan.github.io/ai-skills/skills/model-routing",
+  "repository": "https://github.com/ardavanshamroshan/model-routing",
+  "keywords": [
+    "model-routing",
+    "reasoning",
+    "developer-tools",
+    "ai-agents"
+  ],
+  "logo": "./.cursor-plugin/logo.svg",
+  "skills": [
+    "./model-routing/"
+  ]
+}
