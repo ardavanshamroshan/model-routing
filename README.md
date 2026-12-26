@@ -2,9 +2,11 @@
   <img src=".github/readme/banner.png" alt="Model Routing" width="100%">
 </div>
 
-<p align="center"><a href="#demo">Demo</a> · <a href="#installation">Install</a> · <a href="#usage">Usage</a> · <a href="#limitations">Limitations</a></p>
+<p align="center"><a href="#demo">Demo</a> · <a href="#installation">Install</a> · <a href="#usage">Usage</a> · <a href="#limitations">Limitations</a> · <a href="README.fa.md" lang="fa" dir="rtl">معرفی فارسی</a></p>
 
 # Model Routing
+
+I wanted a way to decide how much reasoning a task deserves before starting it. A typo and a duplicate order may both take one line to fix. Only the second requires understanding how concurrent requests interact.
 
 A Codex skill and optional Cursor rule that recommend a model and reasoning effort for a task. You choose the setting in your editor. The recommendation follows a [fixed policy](model-routing/SKILL.md) and cannot check live prices.
 
